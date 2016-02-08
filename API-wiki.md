@@ -1,27 +1,27 @@
 # API Info
-### base URL
+## base URL
 http://52.69.32.124/api/v1/
 
-## Users Collections
+# Users Collections
 
-### Index
+## Index
 /users
 APIは現状あるが、使わない。
 groupに紐づくusersの一覧は`group_users#index`を使う
 
-### show
-### create
-### update
-### destroy
-### sign_in
-### sign_out
-### search
+## show
+## create
+## update
+## destroy
+## sign_in
+## sign_out
+## search
 
-## Groups Collections
+# Groups Collections
 ### Index
 /groups
 
-### Response
+#### Response
 status_code : 200
 
 ```
