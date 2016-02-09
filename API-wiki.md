@@ -34,9 +34,9 @@ status_code : 200
         "updated_at": "2016-01-25T12:43:36.000Z", 
         "users_with_totals": [
             {
-                "account": "haijima", 
+                "account": "fugafuga", 
                 "created_at": "2016-01-25T12:43:36.000Z", 
-                "email": "haijima@r.recruit.co.jp", 
+                "email": "fugafuga@example.com", 
                 "group_users": [
                     {
                         "created_at": "2016-01-25T12:43:36.000Z", 
@@ -60,12 +60,12 @@ status_code : 200
                     }
                 ], 
                 "updated_at": "2016-01-25T12:43:36.000Z", 
-                "username": "朏島一樹"
+                "username": "hogehoge"
             }, 
             {
-                "account": "matsumatsu", 
+                "account": "piyopiyo", 
                 "created_at": "2016-01-25T12:43:36.000Z", 
-                "email": "matsuyama@r.recruit.co.jp", 
+                "email": "piyoyama@example.com", 
                 "group_users": [
                     {
                         "created_at": "2016-01-25T12:43:36.000Z", 
@@ -89,7 +89,7 @@ status_code : 200
                     }
                 ], 
                 "updated_at": "2016-01-27T09:29:49.000Z", 
-                "username": "松山勇輝"
+                "username": "hogehoge2"
             }
         ]
     }
@@ -111,9 +111,9 @@ status_code : 200
     "updated_at": "2016-01-25T12:43:36.000Z", 
     "users_with_totals": [
         {
-            "account": "haijima", 
+            "account": "fugafuga", 
             "created_at": "2016-01-25T12:43:36.000Z", 
-            "email": "haijima@r.recruit.co.jp", 
+            "email": "fugafuga@example.com", 
             "group_users": [
                 {
                     "created_at": "2016-01-25T12:43:36.000Z", 
@@ -137,12 +137,12 @@ status_code : 200
                 }
             ], 
             "updated_at": "2016-01-25T12:43:36.000Z", 
-            "username": "朏島一樹"
+            "username": "hogehoge"
         }, 
         {
-            "account": "matsumatsu", 
+            "account": "piyopiyo", 
             "created_at": "2016-01-25T12:43:36.000Z", 
-            "email": "matsuyama@r.recruit.co.jp", 
+            "email": "piyoyama@example.com", 
             "group_users": [
                 {
                     "created_at": "2016-01-25T12:43:36.000Z", 
@@ -166,7 +166,7 @@ status_code : 200
                 }
             ], 
             "updated_at": "2016-01-27T09:29:49.000Z", 
-            "username": "松山勇輝"
+            "username": "hogehoge2"
         }
     ]
 }
