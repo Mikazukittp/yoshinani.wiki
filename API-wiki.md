@@ -2,6 +2,12 @@
 ## base URL
 http://52.69.32.124/api/v1/
 
+## LINK
+- [Users Cllections](#Users Cllections)
+- [Groups Cllections](#Users Cllections)
+- [GroupUsers Cllections](#Users Cllections)
+- [Payments Cllections](#Users Cllections)
+
 # Users Collections
 
 ## Index
@@ -1088,5 +1094,4 @@ status_code : 200
   ]
 }
 ```
-
 
