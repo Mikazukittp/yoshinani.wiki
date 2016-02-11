@@ -368,18 +368,181 @@ status_code : 201
 }
 ```
 ### update
+[PATCH] groups/:id
+
+#### Request
+```
+{
+    "group" : {
+        "name" : "hoge"
+    }
+}
+
+```
+#### Response
+```
+{
+  "id": 1,
+  "name": "hoge",
+  "description": "俺らのグループ",
+  "created_at": "2016-01-25T12:43:36.000Z",
+  "updated_at": "2016-02-11T11:34:57.459Z",
+  "users_with_totals": [
+    {
+      "id": 1,
+      "account": "hogehoge",
+      "username": "hoge_user",
+      "email": "hoge@example.com",
+      "token": "EGDI+Xv/VfNPmyrbRDS3Wi5PrJCUYt0R",
+      "role": 1,
+      "created_at": "2016-01-25T12:43:36.000Z",
+      "updated_at": "2016-02-11T11:09:02.000Z",
+      "totals": [
+        {
+          "paid": "9586.0",
+          "to_pay": "7445.92",
+          "group_id": 1,
+          "user_id": 1
+        }
+      ],
+      "group_users": [
+        {
+          "id": 1,
+          "group_id": 1,
+          "user_id": 1,
+          "created_at": "2016-01-25T12:43:36.000Z",
+          "updated_at": "2016-01-25T12:43:36.000Z",
+          "role": "member",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "account": "fuga",
+      "username": "fuga_user",
+      "email": "fuga@example.com",
+      "token": "w4vClD4SSQ221su58aYJxWQ98X4vjqGI",
+      "role": 0,
+      "created_at": "2016-01-25T12:43:36.000Z",
+      "updated_at": "2016-02-11T06:12:35.000Z",
+      "totals": [
+        {
+          "paid": "30278.0",
+          "to_pay": "6685.17",
+          "group_id": 1,
+          "user_id": 2
+        }
+      ],
+      "group_users": [
+        {
+          "id": 2,
+          "group_id": 1,
+          "user_id": 2,
+          "created_at": "2016-01-25T12:43:36.000Z",
+          "updated_at": "2016-01-25T12:43:36.000Z",
+          "role": "member",
+          "status": "active"
+        }
+      ]
+    }
+  ]
+}
+```
+
 ### destroy
+[DELETE] groups/:id
+
+#### Response
+status_code 200
+
+```
+{
+  "id": 5,
+  "name": "hoge",
+  "description": "hogehoge",
+  "created_at": "2016-02-11T11:34:29.000Z",
+  "updated_at": "2016-02-11T11:34:29.000Z",
+  "users_with_totals": [
+    {
+      "id": 2,
+      "account": "fuga",
+      "username": "fuga_user",
+      "email": "fuga@example.com",
+      "token": "w4vClD4SSQ221su58aYJxWQ98X4vjqGI",
+      "role": 0,
+      "created_at": "2016-01-25T12:43:36.000Z",
+      "updated_at": "2016-02-11T06:12:35.000Z",
+      "totals": [],
+      "group_users": [
+        {
+          "id": 18,
+          "group_id": 5,
+          "user_id": 2,
+          "created_at": "2016-02-11T11:39:11.000Z",
+          "updated_at": "2016-02-11T11:39:57.000Z",
+          "role": "member",
+          "status": "active"
+        }
+      ]
+    }
+  ]
+}
+```
 
 ## GroupUsers Collections
 ### index
+#### Response
+```
+```
+
 ### create
+#### Request
+```
+```
+#### Response
+```
+```
+
 ### destroy
+#### Response
+```
+```
+
 ### accept
+#### Response
+```
+```
 
 ## Payments Collections
 ### index
+#### Response
+```
+```
+
 ### show
+#### Response
+```
+```
+
 ### create
+#### Request
+```
+```
+#### Response
+```
+```
+
 ### update
+#### Request
+```
+```
+#### Response
+```
+```
+
 ### destroy
+#### Response
+```
+```
 
