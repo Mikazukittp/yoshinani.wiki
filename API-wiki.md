@@ -185,10 +185,10 @@ status_code : 201
 ```
 
 # Groups Collections
-### Index
+## Index
 /groups
 
-#### Response
+### Response
 status_code : 200
 
 ```
@@ -263,10 +263,10 @@ status_code : 200
 ]
 ```
 
-### show
+## Show
 groups/:id
 
-#### Response
+### Response
 status_code : 200
 
 ```
@@ -339,10 +339,10 @@ status_code : 200
 }
 ```
 
-### create
+## Create
 /groups
 
-#### Request
+### Request
 
 ```
 {
@@ -354,7 +354,7 @@ status_code : 200
 
 ```
 
-#### Response
+### Response
 status_code : 201
 
 ```
@@ -367,10 +367,10 @@ status_code : 201
     "users_with_totals": []
 }
 ```
-### update
+## Update
 [PATCH] groups/:id
 
-#### Request
+### Request
 ```
 {
     "group" : {
@@ -379,7 +379,7 @@ status_code : 201
 }
 
 ```
-#### Response
+### Response
 ```
 {
   "id": 1,
@@ -450,10 +450,10 @@ status_code : 201
 }
 ```
 
-### destroy
+## Destroy
 [DELETE] groups/:id
 
-#### Response
+### Response
 status_code 200
 
 ```
@@ -491,10 +491,10 @@ status_code 200
 ```
 
 ## GroupUsers Collections
-### index
+## Index
 [GET] groups/1/users
 
-#### Response
+### Response
 ```
 [
   {
@@ -567,10 +567,10 @@ status_code 200
 ]
 ```
 
-### create
+## Create
 [POST] groups/1/users
 
-#### Request
+### Request
 ```
 {
    "group_user": [{
@@ -579,7 +579,7 @@ status_code 200
 }
 
 ```
-#### Response
+### Response
 ```
 {
   "id": 1,
@@ -650,17 +650,17 @@ status_code 200
 }
 ```
 
-### destroy
+## Destroy
 [DELETE] groups/1/users/:id
-#### Response
+### Response
 status_code 204
 ```
 
 ```
 
-### accept
+## Accept
 [PATCH] groups/1/users/19/accept
-#### Response
+### Response
 
 ```
 {
@@ -675,10 +675,10 @@ status_code 204
 ```
 
 ## Payments Collections
-### index
+## Index
 [GET] /payments
 
-#### Response
+### Response
 status_code : 200
 
 ```
@@ -762,10 +762,10 @@ status_code : 200
 }
 ```
 
-### show
+## Show
 [GET] /payments/:id
 
-#### Response
+### Response
 ```
 {
   "id": 3,
@@ -848,10 +848,10 @@ status_code : 200
 }
 ```
 
-### create
+## Create
 [POST] /payments
 
-#### Request
+### Request
 ```
 {
     "payment" : {
@@ -869,7 +869,7 @@ status_code : 200
 
 }
 ```
-#### Response
+### Response
 ```
 {
   "id": 13,
@@ -951,10 +951,10 @@ status_code : 200
 }
 ```
 
-### update
+## Update
 [PATCH] payments/:id
 
-#### Request
+### Request
 ```
 {
     "payment" : {
@@ -972,7 +972,7 @@ status_code : 200
 
 }
 ```
-#### Response
+### Response
 ```
 {
   "id": 16,
