@@ -3,10 +3,10 @@
 http://52.69.32.124/api/v1/
 
 ## LINK
-- [Users Cllections](#Users Cllections)
-- [Groups Cllections](#Users Cllections)
-- [GroupUsers Cllections](#Users Cllections)
-- [Payments Cllections](#Users Cllections)
+- [Users Cllections](#users-collections)
+- [Groups Cllections](#groups-collections)
+- [GroupUsers Cllections](#groupusers-collections)
+- [Payments Cllections](#payments-collections)
 
 # Users Collections
 
@@ -1094,4 +1094,3 @@ status_code : 200
   ]
 }
 ```
-
