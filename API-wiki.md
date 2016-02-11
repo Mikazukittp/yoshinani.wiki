@@ -15,32 +15,32 @@ groupに紐づくusersの一覧は`group_users#index`を使う
 ### Response
 ```
 {
-    "account": "hoge", 
-    "created_at": "2016-01-25T12:43:36.000Z", 
-    "email": "hoge@example.com", 
+    "account": "hoge",
+    "created_at": "2016-01-25T12:43:36.000Z",
+    "email": "hoge@example.com",
     "group_users": [
         {
-            "created_at": "2016-01-25T12:43:36.000Z", 
-            "group_id": 1, 
-            "id": 1, 
-            "role": "member", 
-            "status": "active", 
-            "updated_at": "2016-01-25T12:43:36.000Z", 
+            "created_at": "2016-01-25T12:43:36.000Z",
+            "group_id": 1,
+            "id": 1,
+            "role": "member",
+            "status": "active",
+            "updated_at": "2016-01-25T12:43:36.000Z",
             "user_id": 1
         }
-    ], 
-    "id": 1, 
-    "role": 1, 
-    "token": "EGDI+Xv/VfNPmyrbRDS3Wi5PrJCUYt0R", 
+    ],
+    "id": 1,
+    "role": 1,
+    "token": "EGDI+Xv/VfNPmyrbRDS3Wi5PrJCUYt0R",
     "totals": [
         {
-            "group_id": 1, 
-            "paid": "9586.0", 
-            "to_pay": "7445.92", 
+            "group_id": 1,
+            "paid": "9586.0",
+            "to_pay": "7445.92",
             "user_id": 1
         }
-    ], 
-    "updated_at": "2016-02-11T06:12:08.000Z", 
+    ],
+    "updated_at": "2016-02-11T06:12:08.000Z",
     "username": "hoge_user"
 }
 ```
@@ -48,17 +48,19 @@ groupに紐づくusersの一覧は`group_users#index`を使う
 ## create
 [POST] /users
 
-## Request
+### Request
 ```
 {
-  "email": "unique1@example.com",
-  "account": "unique1_man",
-  "username": "unique_man",
-  "password": "password1!"
+  "user" : {
+             "email": "unique1@example.com",
+             "account": "unique1_man",
+             "username": "unique_man",
+             "password": "password1!"
+           }
 }
 ```
 
-## Response
+### Response
 status_code : 201
 ```
 {
@@ -76,10 +78,111 @@ status_code : 201
 ```
 
 ## update
-## destroy
+[PATCH] /users/:id
+### Request
+```
+{
+  "user": {
+      "account": "hogehoge"
+  }
+}
+
+```
+
+### Response
+```
+{
+  "id": 1,
+  "account": "hogehoge",
+  "username": "hoge_user",
+  "email": "hoge@example.com",
+  "token": "EGDI+Xv/VfNPmyrbRDS3Wi5PrJCUYt0R",
+  "role": 1,
+  "created_at": "2016-01-25T12:43:36.000Z",
+  "updated_at": "2016-02-11T11:09:02.000Z",
+  "totals": [
+    {
+      "paid": "9586.0",
+      "to_pay": "7445.92",
+      "group_id": 1,
+      "user_id": 1
+    }
+  ],
+  "group_users": [
+    {
+      "id": 1,
+      "group_id": 1,
+      "user_id": 1,
+      "created_at": "2016-01-25T12:43:36.000Z",
+      "updated_at": "2016-01-25T12:43:36.000Z",
+      "role": "member",
+      "status": "active"
+    }
+  ]
+}
+```
+
 ## sign_in
+### Request
+```
+{
+    "account": "piyopiyo",
+    "password": "password1!"
+}
+```
+### Response
+```
+{
+  "id": 12,
+  "account": "piyopiyo",
+  "username": "piyopiyo",
+  "email": "piyopiyo@example.com",
+  "token": "A8kj+nSEEsY75Ku4Yf56uhkU6EjeE+Q8",
+  "role": 0,
+  "created_at": "2016-02-11T11:18:42.000Z",
+  "updated_at": "2016-02-11T11:22:59.454Z",
+  "totals": [],
+  "group_users": []
+}
+```
+
 ## sign_out
+[DELETE] users/12/sign_out
+
+### Response
+```
+{
+  "id": 12,
+  "account": "piyopiyo",
+  "username": "piyopiyo",
+  "email": "piyopiyo@example.com",
+  "token": null,
+  "role": 0,
+  "created_at": "2016-02-11T11:18:42.000Z",
+  "updated_at": "2016-02-11T11:27:35.461Z",
+  "totals": [],
+  "group_users": []
+}
+```
+
 ## search
+[GET] users/search?account=#{アカウント名}
+
+### Response
+```
+{
+  "id": 12,
+  "account": "piyopiyo",
+  "username": "piyopiyo",
+  "email": "piyopiyo@example.com",
+  "token": null,
+  "role": 0,
+  "created_at": "2016-02-11T11:18:42.000Z",
+  "updated_at": "2016-02-11T11:27:35.000Z",
+  "totals": [],
+  "group_users": []
+}
+```
 
 # Groups Collections
 ### Index
@@ -91,68 +194,68 @@ status_code : 200
 ```
 [
     {
-        "created_at": "2016-01-25T12:43:36.000Z", 
-        "description": "俺らのグループ", 
-        "id": 1, 
-        "name": "研修1G", 
-        "updated_at": "2016-01-25T12:43:36.000Z", 
+        "created_at": "2016-01-25T12:43:36.000Z",
+        "description": "俺らのグループ",
+        "id": 1,
+        "name": "研修1G",
+        "updated_at": "2016-01-25T12:43:36.000Z",
         "users_with_totals": [
             {
-                "account": "fugafuga", 
-                "created_at": "2016-01-25T12:43:36.000Z", 
-                "email": "fugafuga@example.com", 
+                "account": "fugafuga",
+                "created_at": "2016-01-25T12:43:36.000Z",
+                "email": "fugafuga@example.com",
                 "group_users": [
                     {
-                        "created_at": "2016-01-25T12:43:36.000Z", 
-                        "group_id": 1, 
-                        "id": 1, 
-                        "role": "member", 
-                        "status": "active", 
-                        "updated_at": "2016-01-25T12:43:36.000Z", 
+                        "created_at": "2016-01-25T12:43:36.000Z",
+                        "group_id": 1,
+                        "id": 1,
+                        "role": "member",
+                        "status": "active",
+                        "updated_at": "2016-01-25T12:43:36.000Z",
                         "user_id": 1
                     }
-                ], 
-                "id": 1, 
-                "role": 1, 
-                "token": "EGDI+Xv/VfNPmyrbRDS3Wi5PrJCUYt0R", 
+                ],
+                "id": 1,
+                "role": 1,
+                "token": "EGDI+Xv/VfNPmyrbRDS3Wi5PrJCUYt0R",
                 "totals": [
                     {
-                        "group_id": 1, 
-                        "paid": "9586.0", 
-                        "to_pay": "7445.92", 
+                        "group_id": 1,
+                        "paid": "9586.0",
+                        "to_pay": "7445.92",
                         "user_id": 1
                     }
-                ], 
-                "updated_at": "2016-01-25T12:43:36.000Z", 
+                ],
+                "updated_at": "2016-01-25T12:43:36.000Z",
                 "username": "hogehoge"
-            }, 
+            },
             {
-                "account": "piyopiyo", 
-                "created_at": "2016-01-25T12:43:36.000Z", 
-                "email": "piyoyama@example.com", 
+                "account": "piyopiyo",
+                "created_at": "2016-01-25T12:43:36.000Z",
+                "email": "piyoyama@example.com",
                 "group_users": [
                     {
-                        "created_at": "2016-01-25T12:43:36.000Z", 
-                        "group_id": 1, 
-                        "id": 2, 
-                        "role": "member", 
-                        "status": "active", 
-                        "updated_at": "2016-01-25T12:43:36.000Z", 
+                        "created_at": "2016-01-25T12:43:36.000Z",
+                        "group_id": 1,
+                        "id": 2,
+                        "role": "member",
+                        "status": "active",
+                        "updated_at": "2016-01-25T12:43:36.000Z",
                         "user_id": 2
                     }
-                ], 
-                "id": 2, 
-                "role": 0, 
-                "token": "w4vClD4SSQ221su58aYJxWQ98X4vjqGI", 
+                ],
+                "id": 2,
+                "role": 0,
+                "token": "w4vClD4SSQ221su58aYJxWQ98X4vjqGI",
                 "totals": [
                     {
-                        "group_id": 1, 
-                        "paid": "30278.0", 
-                        "to_pay": "6685.17", 
+                        "group_id": 1,
+                        "paid": "30278.0",
+                        "to_pay": "6685.17",
                         "user_id": 2
                     }
-                ], 
-                "updated_at": "2016-01-27T09:29:49.000Z", 
+                ],
+                "updated_at": "2016-01-27T09:29:49.000Z",
                 "username": "hogehoge2"
             }
         ]
@@ -162,74 +265,74 @@ status_code : 200
 
 ### show
 groups/:id
- 
+
 #### Response
 status_code : 200
 
 ```
 {
-    "created_at": "2016-01-25T12:43:36.000Z", 
-    "description": "俺らのグループ", 
-    "id": 1, 
-    "name": "研修1G", 
-    "updated_at": "2016-01-25T12:43:36.000Z", 
+    "created_at": "2016-01-25T12:43:36.000Z",
+    "description": "俺らのグループ",
+    "id": 1,
+    "name": "研修1G",
+    "updated_at": "2016-01-25T12:43:36.000Z",
     "users_with_totals": [
         {
-            "account": "fugafuga", 
-            "created_at": "2016-01-25T12:43:36.000Z", 
-            "email": "fugafuga@example.com", 
+            "account": "fugafuga",
+            "created_at": "2016-01-25T12:43:36.000Z",
+            "email": "fugafuga@example.com",
             "group_users": [
                 {
-                    "created_at": "2016-01-25T12:43:36.000Z", 
-                    "group_id": 1, 
-                    "id": 1, 
-                    "role": "member", 
-                    "status": "active", 
-                    "updated_at": "2016-01-25T12:43:36.000Z", 
+                    "created_at": "2016-01-25T12:43:36.000Z",
+                    "group_id": 1,
+                    "id": 1,
+                    "role": "member",
+                    "status": "active",
+                    "updated_at": "2016-01-25T12:43:36.000Z",
                     "user_id": 1
                 }
-            ], 
-            "id": 1, 
-            "role": 1, 
-            "token": "EGDI+Xv/VfNPmyrbRDS3Wi5PrJCUYt0R", 
+            ],
+            "id": 1,
+            "role": 1,
+            "token": "EGDI+Xv/VfNPmyrbRDS3Wi5PrJCUYt0R",
             "totals": [
                 {
-                    "group_id": 1, 
-                    "paid": "9586.0", 
-                    "to_pay": "7445.92", 
+                    "group_id": 1,
+                    "paid": "9586.0",
+                    "to_pay": "7445.92",
                     "user_id": 1
                 }
-            ], 
-            "updated_at": "2016-01-25T12:43:36.000Z", 
+            ],
+            "updated_at": "2016-01-25T12:43:36.000Z",
             "username": "hogehoge"
-        }, 
+        },
         {
-            "account": "piyopiyo", 
-            "created_at": "2016-01-25T12:43:36.000Z", 
-            "email": "piyoyama@example.com", 
+            "account": "piyopiyo",
+            "created_at": "2016-01-25T12:43:36.000Z",
+            "email": "piyoyama@example.com",
             "group_users": [
                 {
-                    "created_at": "2016-01-25T12:43:36.000Z", 
-                    "group_id": 1, 
-                    "id": 2, 
-                    "role": "member", 
-                    "status": "active", 
-                    "updated_at": "2016-01-25T12:43:36.000Z", 
+                    "created_at": "2016-01-25T12:43:36.000Z",
+                    "group_id": 1,
+                    "id": 2,
+                    "role": "member",
+                    "status": "active",
+                    "updated_at": "2016-01-25T12:43:36.000Z",
                     "user_id": 2
                 }
-            ], 
-            "id": 2, 
-            "role": 0, 
-            "token": "w4vClD4SSQ221su58aYJxWQ98X4vjqGI", 
+            ],
+            "id": 2,
+            "role": 0,
+            "token": "w4vClD4SSQ221su58aYJxWQ98X4vjqGI",
             "totals": [
                 {
-                    "group_id": 1, 
-                    "paid": "30278.0", 
-                    "to_pay": "6685.17", 
+                    "group_id": 1,
+                    "paid": "30278.0",
+                    "to_pay": "6685.17",
                     "user_id": 2
                 }
-            ], 
-            "updated_at": "2016-01-27T09:29:49.000Z", 
+            ],
+            "updated_at": "2016-01-27T09:29:49.000Z",
             "username": "hogehoge2"
         }
     ]
@@ -256,11 +359,11 @@ status_code : 201
 
 ```
 {
-    "created_at": "2016-02-08T15:41:14.318Z", 
-    "description": "hogehoge", 
-    "id": 4, 
-    "name": "hoge", 
-    "updated_at": "2016-02-08T15:41:14.318Z", 
+    "created_at": "2016-02-08T15:41:14.318Z",
+    "description": "hogehoge",
+    "id": 4,
+    "name": "hoge",
+    "updated_at": "2016-02-08T15:41:14.318Z",
     "users_with_totals": []
 }
 ```
