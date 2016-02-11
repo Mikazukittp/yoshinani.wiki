@@ -5,12 +5,76 @@ http://52.69.32.124/api/v1/
 # Users Collections
 
 ## Index
-/users
+[GET] /users
 APIは現状あるが、使わない。
 groupに紐づくusersの一覧は`group_users#index`を使う
 
 ## show
+[GET] /users/:id
+
+### Response
+```
+{
+    "account": "hoge", 
+    "created_at": "2016-01-25T12:43:36.000Z", 
+    "email": "hoge@example.com", 
+    "group_users": [
+        {
+            "created_at": "2016-01-25T12:43:36.000Z", 
+            "group_id": 1, 
+            "id": 1, 
+            "role": "member", 
+            "status": "active", 
+            "updated_at": "2016-01-25T12:43:36.000Z", 
+            "user_id": 1
+        }
+    ], 
+    "id": 1, 
+    "role": 1, 
+    "token": "EGDI+Xv/VfNPmyrbRDS3Wi5PrJCUYt0R", 
+    "totals": [
+        {
+            "group_id": 1, 
+            "paid": "9586.0", 
+            "to_pay": "7445.92", 
+            "user_id": 1
+        }
+    ], 
+    "updated_at": "2016-02-11T06:12:08.000Z", 
+    "username": "hoge_user"
+}
+```
+
 ## create
+[POST] /users
+
+## Request
+```
+{
+  "email": "unique1@example.com",
+  "account": "unique1_man",
+  "username": "unique_man",
+  "password": "password1!"
+}
+```
+
+## Response
+status_code : 201
+```
+{
+  "id": 11,
+  "account": "unique1_man",
+  "username": "unique_man",
+  "email": "unique1@example.com",
+  "token": "SCkkmQTTRCI3vanile62rrEjOyWiaPba",
+  "role": 0,
+  "created_at": "2016-02-11T06:14:37.442Z",
+  "updated_at": "2016-02-11T06:14:37.442Z",
+  "totals": [],
+  "group_users": []
+}
+```
+
 ## update
 ## destroy
 ## sign_in
