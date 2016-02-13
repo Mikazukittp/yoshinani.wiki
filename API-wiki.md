@@ -498,7 +498,7 @@ status_code 200
 
 ## GroupUsers Collections
 ## Index
-[GET] groups/1/users
+[GET] groups/:group_id/users
 
 ### Response
 ```
@@ -574,7 +574,7 @@ status_code 200
 ```
 
 ## Create
-[POST] groups/1/users
+[POST] groups/:group_id/users
 
 ### Request
 ```
@@ -657,7 +657,7 @@ status_code 200
 ```
 
 ## Destroy
-[DELETE] groups/1/users/:id
+[DELETE] groups/:group_id/users/:user_id
 ### Response
 status_code 204
 ```
@@ -665,7 +665,7 @@ status_code 204
 ```
 
 ## Accept
-[PATCH] groups/1/users/19/accept
+[PATCH] groups/:group_id/users/accept
 ### Response
 
 ```
