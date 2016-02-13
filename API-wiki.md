@@ -206,6 +206,8 @@ status_code : 201
 [GET] users/search?account=#{アカウント名}
 
 ### Response
+
+```
 {
   "id": 1,
   "account": "hogehoge",
