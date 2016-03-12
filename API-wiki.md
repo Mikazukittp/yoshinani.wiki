@@ -1118,7 +1118,7 @@ status_code : 200
 ```
 
 ## init
-[POST] /payments/init
+[POST] /passwords/init
 
 ### Description
 パスワード再設定用のメールを送信します。
@@ -1145,7 +1145,7 @@ status_code : 200
 ```
 
 ## reset
-[PACTH] /payments/reset
+[PACTH] /passwords/reset
 
 ### Description
 パスワード再設定用のAPIです。（パスワード変更とは別）
@@ -1195,4 +1195,3 @@ initで送付したreset_password_tokenで認証を行い、パスワードを�
   ]
 }
 ```
-
