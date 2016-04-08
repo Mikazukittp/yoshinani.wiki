@@ -8,7 +8,7 @@ http://52.69.32.124/api/v1/
 - [GroupUsers Cllections](#groupusers-collections)
 - [Payments Cllections](#payments-collections)
 - [Passwords Cllections](#passwords-collections)
-- [NortificationTokens Cllections](#nortificationtokens-collections)
+- [NotificationTokens Cllections](#notificationtokens-collections)
 
 # Users Collections
 
@@ -1198,15 +1198,15 @@ initで送付したreset_password_tokenで認証を行い、パスワードを�
 ```
 
 
-# NortificationTokens Collections
+# NotificationTokens Collections
 
 ## Create
-[POST] /nortification_tokens
+[POST] /notification_tokens
 
 ### Request
 ```
 {
-    "nortification_token" : { 
+    "notification_token" : { 
         "device_token" : "apuiohdsfiuoa",
         "device_type" : "ios"
     }
@@ -1246,12 +1246,12 @@ initで送付したreset_password_tokenで認証を行い、パスワードを�
 ```
 
 ## Update
-[PATCH] /nortification_tokens
+[PATCH] /notification_tokens
 
 ### Request
 ```
 {
-    "nortification_token" : { 
+    "notification_token" : { 
         "auth_device_token" : "apuiohdsfiuoa", //古いtoken
         "device_token" : "apuiohdsfiuoa",// 新しいtoken
         "device_type" : "ios"
@@ -1292,12 +1292,12 @@ initで送付したreset_password_tokenで認証を行い、パスワードを�
 ```
 
 ## Destroy
-[DELETE] /nortification_tokens
+[DELETE] /notification_tokens
 
 ### Request
 ```
 {
-    "nortification_token" : { 
+    "notification_token" : { 
         "auth_device_token" : "apuiohdsfiuoa", //今のtoken
     }
 }
