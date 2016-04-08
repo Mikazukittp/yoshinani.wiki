@@ -8,6 +8,7 @@ http://52.69.32.124/api/v1/
 - [GroupUsers Cllections](#groupusers-collections)
 - [Payments Cllections](#payments-collections)
 - [Passwords Cllections](#passwords-collections)
+- [OauthRegistrations Cllections](#oauth_registrations-collections)
 - [NotificationTokens Cllections](#notificationtokens-collections)
 
 # Users Collections
@@ -1197,6 +1198,54 @@ initで送付したreset_password_tokenで認証を行い、パスワードを�
 }
 ```
 
+# OauthRegistrations Collections
+
+## Create
+[POST] /oauth_registrations
+
+### Request
+
+```
+{
+    "oauth_registration" : { 
+        "third_party_id" : "123",
+        "oauth_id" : 1,
+        "sns_hash_id" : "7cce243ec0dae6dbc21940a58b44f847"
+    }
+}
+```
+
+### Response
+```
+{
+  "id": 2,
+  "account": "fugafuga",
+  "username": "ふがさん",
+  "email": "fugafuga@example.com",
+  "token": "56gHcrQraAYLCzE/GYGN1yVBYmGH9g7d",
+  "role": 0,
+  "created_at": "2016-02-13T07:19:08.000Z",
+  "updated_at": "2016-02-13T07:25:21.000Z",
+  "active_groups": [
+    {
+      "id": 1,
+      "name": "研修1G",
+      "description": "俺らのグループ",
+      "created_at": "2016-02-13T07:19:08.000Z",
+      "updated_at": "2016-02-13T07:19:08.000Z"
+    }
+  ],
+  "invited_groups": [],
+  "totals": [
+    {
+      "paid": "17746.0",
+      "to_pay": "34355.0",
+      "group_id": 1,
+      "user_id": 2
+    }
+  ]
+}
+```
 
 # NotificationTokens Collections
 
