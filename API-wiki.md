@@ -8,7 +8,7 @@ http://52.69.32.124/api/v1/
 - [GroupUsers Cllections](#groupusers-collections)
 - [Payments Cllections](#payments-collections)
 - [Passwords Cllections](#passwords-collections)
-- [OauthRegistrations Cllections](#oauth_registrations-collections)
+- [OauthRegistrations Cllections](#oauthregistrations-collections)
 - [NotificationTokens Cllections](#notificationtokens-collections)
 
 # Users Collections
