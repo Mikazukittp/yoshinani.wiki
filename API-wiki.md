@@ -1248,6 +1248,34 @@ initで送付したreset_password_tokenで認証を行い、パスワードを�
 
 # OauthRegistrations Collections
 
+## Index
+[GET] /oauth_registrations
+
+### Response
+
+```
+[
+  {
+    "id": 12,
+    "user_id": 3,
+    "oauth_id": 1,
+    "third_party_id": "123",
+    "deleted_at": null,
+    "created_at": "2016-04-17T13:25:20.000+09:00",
+    "updated_at": "2016-04-17T13:25:20.000+09:00"
+  },
+  {
+    "id": 13,
+    "user_id": 3,
+    "oauth_id": 2,
+    "third_party_id": "1234",
+    "deleted_at": null,
+    "created_at": "2016-04-17T13:25:20.000+09:00",
+    "updated_at": "2016-04-17T13:25:20.000+09:00"
+  }
+]
+```
+
 ## Create
 [POST] /oauth_registrations
 
@@ -1293,6 +1321,87 @@ initで送付したreset_password_tokenで認証を行い、パスワードを�
     }
   ]
 }
+```
+
+## Add
+[POST] /notification_tokens/add
+
+### Request
+
+```
+{
+    
+    "oauth_registration" : { 
+        "third_party_id" : "123",
+        "oauth_id" : 1,
+        "sns_hash_id" : "7cce243ec0dae6dbc21940a58b44f847"
+    }
+    
+}
+```
+
+### Response
+
+```
+[
+  {
+    "id": 12,
+    "user_id": 3,
+    "oauth_id": 1,
+    "third_party_id": "123",
+    "deleted_at": null,
+    "created_at": "2016-04-17T13:25:20.000+09:00",
+    "updated_at": "2016-04-17T13:25:20.000+09:00"
+  },
+  {
+    "id": 13,
+    "user_id": 3,
+    "oauth_id": 2,
+    "third_party_id": "1234",
+    "deleted_at": null,
+    "created_at": "2016-04-17T13:25:20.000+09:00",
+    "updated_at": "2016-04-17T13:25:20.000+09:00"
+  }
+]
+```
+
+## Destroy
+[DELETE] /notification_tokens
+
+## Request
+```
+{
+    
+    "oauth_registration" : { 
+        "oauth_id" : 1
+    }
+    
+}
+```
+
+## Response
+
+```
+[
+  {
+    "id": 12,
+    "user_id": 3,
+    "oauth_id": 1,
+    "third_party_id": "123",
+    "deleted_at": null,
+    "created_at": "2016-04-17T13:25:20.000+09:00",
+    "updated_at": "2016-04-17T13:25:20.000+09:00"
+  },
+  {
+    "id": 13,
+    "user_id": 3,
+    "oauth_id": 2,
+    "third_party_id": "1234",
+    "deleted_at": null,
+    "created_at": "2016-04-17T13:25:20.000+09:00",
+    "updated_at": "2016-04-17T13:25:20.000+09:00"
+  }
+]
 ```
 
 # NotificationTokens Collections
