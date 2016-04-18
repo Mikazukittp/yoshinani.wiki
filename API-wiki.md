@@ -1368,6 +1368,8 @@ initで送付したreset_password_tokenで認証を行い、パスワードを�
 ## Destroy
 [DELETE] /notification_tokens
 
+* 本メソッドは物理削除です。（一応deleted_at的なカラムがありますが、論理削除する必要性を特段感じなかったので、より実装をシンプルにするために物理削除にしております。どこかのタイミングでdeleted_atは削除します。）
+
 ## Request
 ```
 {
