@@ -11,6 +11,7 @@ http://52.69.32.124/api/v1/
 - [OauthRegistrations Cllections](#oauthregistrations-collections)
 - [NotificationTokens Cllections](#notificationtokens-collections)
 - [IconImgs Collections](#iconimgs-collections)
+
 # Users Collections
 
 ## Index
