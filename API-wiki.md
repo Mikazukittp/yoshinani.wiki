@@ -1550,18 +1550,15 @@ initで送付したreset_password_tokenで認証を行い、パスワードを�
 ## Create
 [POST] /users/:user_id/icon_imgs
 
-```
-{
-  icon_img: バイナリデータ
-}
-```
-
 ※ちょっとここ説明しづらい&ネイティブ側からどう送られてくるか想像できないので、相談させてください。
 
 
 ## Request
 
 ```
+{
+  icon_img: バイナリデータ
+}
 ```
 
 ## Response
