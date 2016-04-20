@@ -10,7 +10,7 @@ http://52.69.32.124/api/v1/
 - [Passwords Cllections](#passwords-collections)
 - [OauthRegistrations Cllections](#oauthregistrations-collections)
 - [NotificationTokens Cllections](#notificationtokens-collections)
-
+- [IconImgs Collections](#iconimgs-collections)
 # Users Collections
 
 ## Index
@@ -1286,7 +1286,8 @@ initで送付したreset_password_tokenで認証を行い、パスワードを�
     "oauth_registration" : { 
         "third_party_id" : "123",
         "oauth_id" : 1,
-        "sns_hash_id" : "7cce243ec0dae6dbc21940a58b44f847"
+        "sns_hash_id" : "7cce243ec0dae6dbc21940a58b44f847",
+        "icon_img" : "http://example.com/example.jpg"
     }
 }
 ```
@@ -1538,6 +1539,63 @@ initで送付したreset_password_tokenで認証を行い、パスワードを�
       "to_pay": "530663.74",
       "group_id": 1,
       "user_id": 2
+    }
+  ]
+}
+```
+
+# IconImgs Collections
+
+## Create
+[POST] /users/:user_id/icon_imgs
+
+```
+{
+  icon_img: バイナリデータ
+}
+```
+
+※ちょっとここ説明しづらい&ネイティブ側からどう送られてくるか想像できないので、相談させてください。
+
+
+## Request
+
+```
+```
+
+## Response
+
+```
+{
+  "id": 3,
+  "account": "yusaku",
+  "username": "葉下優作",
+  "email": "tokunaga@hoge.co.jp",
+  "token": "+ChK0vuxx/pLqVNKoHNFgNyAAkpVLIRW",
+  "role": 0,
+  "created_at": "2016-04-03T20:53:37.000+09:00",
+  "updated_at": "2016-04-20T16:10:07.594+09:00",
+  "reset_password_token": null,
+  "reset_password_at": null,
+  "icon_img": {
+    "url": "https://yoshinani-dev.s3.amazonaws.com/uploads/user/icon_img/3/user_icon.jpg"
+  },
+  "active_groups": [],
+  "invited_groups": [
+    {
+      "id": 1,
+      "name": "研修1G",
+      "description": "俺らのグループ",
+      "created_at": "2016-04-03T20:53:37.000+09:00",
+      "updated_at": "2016-04-03T20:53:37.000+09:00"
+    }
+  ],
+  "totals": [
+    {
+      "paid": "76431.0",
+      "to_pay": "29613.31",
+      "group_id": 1,
+      "user_id": 3
     }
   ]
 }
