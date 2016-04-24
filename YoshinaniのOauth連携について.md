@@ -23,5 +23,4 @@ id以外nilのuserを作成（oauth経由以外は許可していない）、そ
 ### Oauth登録経由でのuserについて
 
 Oauth経由でのuserはid以外nilの状態で作成されます。
-userのupdateメソッドで（[PATCH] /users）アップデートさせてやってください。
-Oauth経由で、のっぺらぼうカスタマーの時に限り、updateでpasswordを入れると、createの時と同じ挙動をします。
+userのupdateメソッドで（[PATCH] /users）accountのアップデートさせてやってください。
